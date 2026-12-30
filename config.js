@@ -5,7 +5,7 @@ window.API_URL = 'https://script.google.com/macros/s/AKfycbxwIPGgdre7VOv-YQJh1xq
 window.INHALT = {
   anlaesse: [
     { titel: 'Chlaus', datum: '2026-12-06', zeit: 'ab 16 Uhr', ort: 'Mehrzweckgebäude', text: '' },
-    { titel: 'Silvesterlä', datum: '2026-12-31', zeit: '', ort: 'Mehrzweckgebäude', text: '' },
+    { titel: 'Silvesterlä', datum: '2026-12-31', zeit: '3 Uhr morgens', ort: 'Mehrzweckgebäude', text: '' },
     { titel: 'Dorfznacht-Racletteplausch', datum: '2027-02-20', zeit: '', ort: '', text: '' }
   ],
   marktplatz: [
