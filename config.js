@@ -27,5 +27,5 @@ window.INHALT = {
   dokumente: [
     { titel: 'Statuten 2025', url: 'https://drive.google.com/file/d/1qBVaElNWFznwoLP_OWmTl-gmDlGVThMy/view' }
   ],
-  titelbild: 'assets/kopf.jpg'
+  titelbild: 'assets/kopf.jpg?v=2'
 };

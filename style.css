@@ -18,7 +18,7 @@ ul{list-style:none;margin:0;padding:0}
 .kopf nav a:hover,.kopf nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--blau);text-underline-offset:.45em}
 #menue{display:none;font:400 16px "Albert Sans",sans-serif;background:none;border:0;color:inherit;padding:12px 0 12px 20px;cursor:pointer}
 
-.bild img{display:block;width:100%;height:clamp(190px,25vw,400px);object-fit:cover;object-position:50% 58%}
+.bild img{display:block;width:100%;height:clamp(210px,28vw,520px);object-fit:cover;object-position:50% 38%}
 .anlaesse{max-width:1360px;margin:0 auto;padding:0 var(--rand) clamp(32px,4vw,56px)}
 .auftakt{display:flex;align-items:flex-start;gap:clamp(18px,3vw,40px);margin-bottom:28px}
 .auftakt h1{font-size:clamp(44px,5.4vw,76px);letter-spacing:-.04em;margin-top:22px}
@@ -91,6 +91,7 @@ dialog :focus-visible{outline-color:#fff}
 
 @media(min-width:861px){#angebote li{display:grid;grid-template-columns:1fr 1.3fr auto}}
 @media(max-width:860px){
+  .bild img{object-position:30% 38%}
   .kopf{min-height:56px}
   #menue{display:block}
   .kopf nav{display:none;flex-basis:100%;flex-direction:column;gap:0;padding-bottom:16px}
