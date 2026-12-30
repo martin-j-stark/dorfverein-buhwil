@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dorfverein Buhwil</title>
+<meta name="description" content="Anlässe, Marktplatz, Bilder und Kontakt des Dorfvereins Buhwil.">
+<meta name="theme-color" content="#FCDB00">
+<link rel="icon" href="assets/icon.png"><link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="sprung" href="#anlaesse">Zum Inhalt</a>
+<header class="kopf">
+  <a class="name" href="#anlaesse">Dorfverein Buhwil</a>
+  <button id="menue" aria-expanded="false" aria-controls="nav">Menü</button>
+  <nav id="nav" aria-label="Hauptmenü"><a href="#anlaesse">Anlässe</a><a href="#marktplatz">Marktplatz</a><a href="#impressionen">Impressionen</a><a href="#ueber-uns">Über uns</a><a href="#intern">Intern</a></nav>
+</header>
+
+<main id="oeffentlich">
+  <div class="bild"><img id="titelbild" src="assets/kopf.jpg" alt="Ruine Anwil mit blühendem Baum"></div>
+  <section class="anlaesse" id="anlaesse">
+    <div class="auftakt">
+      <div class="siegel" aria-hidden="true"><img src="assets/logo.png" alt=""></div>
+      <div><h1>Anlässe</h1><p>Wir freuen uns auf lebhafte Dorfanlässe mit tollen Begegnungen.</p></div>
+    </div>
+    <ul id="kommend"></ul>
+    <details id="vergangen" hidden><summary>Vergangene Anlässe</summary><ul></ul></details>
+  </section>
+
+  <section class="satz" id="marktplatz">
+    <h2>Marktplatz</h2>
+    <p>Hast du etwas anzubieten (frisch gepresster Süssmost, Rasenmähen …) oder benötigst du Hilfe oder Unterstützung? Dann <a href="mailto:dbuhwil@gmail.com?subject=Marktplatz">melde dich bei uns</a>. Auf Wunsch listen wir dich hier auf.</p>
+    <ul class="zeilen" id="angebote"></ul>
+  </section>
+
+  <section class="satz" id="impressionen">
+    <h2>Impressionen</h2>
+    <div id="alben"></div>
+  </section>
+
+  <section class="satz" id="ueber-uns">
+    <h2>Über uns</h2>
+    <div class="zwei">
+      <img src="assets/vorstand.jpg" width="1120" height="862" loading="lazy" alt="Gruppenbild des Vorstands">
+      <dl id="vorstand"></dl>
+    </div>
+  </section>
+
+  <section class="satz" id="dokumente">
+    <h2>Dokumente</h2>
+    <ul class="zeilen" id="doks"></ul>
+  </section>
+
+  <section class="satz" id="kontakt">
+    <h2>Kontakt</h2>
+    <div class="kontakt">
+      <div>
+        <p>Bei Fragen und Anliegen darfst du dich gerne per Mail bei uns melden. Im WhatsApp-Chat bleibst du auf dem neusten Stand.</p>
+        <p class="knoepfe"><a class="knopf" href="mailto:dbuhwil@gmail.com">Mail schreiben</a><a class="knopf hohl" href="https://chat.whatsapp.com/JQ87LAUgpFjKu1U8nu7cJF" rel="noopener">WhatsApp-Chat beitreten</a></p>
+      </div>
+      <img class="qr" src="assets/whatsapp-qr.png" width="180" loading="lazy" alt="QR-Code zum WhatsApp-Chat">
+    </div>
+  </section>
+</main>
+
+<main id="intern" class="satz" hidden>
+  <h1>Interner Bereich</h1>
+  <form id="login">
+    <label for="pw">Passwort</label>
+    <div class="feld"><input id="pw" type="password" autocomplete="current-password" required><button class="knopf">Anmelden</button></div>
+  </form>
+  <p id="meldung" role="status"></p>
+  <div id="ablage" hidden>
+    <p class="knoepfe" id="werkzeuge"></p>
+    <nav id="pfad" aria-label="Ordnerpfad"></nav>
+    <ul class="zeilen" id="dateien"></ul>
+    <p><button class="textknopf" id="abmelden">Abmelden</button></p>
+  </div>
+</main>
+
+<footer><span>Dorfverein Buhwil</span><a href="mailto:dbuhwil@gmail.com">dbuhwil@gmail.com</a><a href="#intern">Intern</a></footer>
+
+<dialog id="gross" aria-label="Bildansicht"><img alt=""><div><button id="zurueck">Zurück</button><span></span><button id="weiter">Weiter</button><button id="zu">Schliessen</button></div></dialog>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
