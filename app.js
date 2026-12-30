@@ -60,8 +60,9 @@
     var alben = (d.alben || []).filter(function (x) { return x.bilder.length; });
     if (!alben.length) alben = window.INHALT.alben;
     leeren($('#alben')).append.apply($('#alben'), alben.length ? alben.map(function (x) {
-      return el('div', { class: 'album' }, [el('h3', { text: x.titel }), el('div', { class: 'bilder' }, x.bilder.map(function (b, i) {
-        return el('button', { 'aria-label': x.titel + ', Bild ' + (i + 1) + ' vergrössern', klick: function () { gross(x, i); } }, [el('img', { src: b.klein, alt: '', loading: 'lazy' })]);
+      return el('div', { class: 'album' }, [el('h3', { text: x.titel }), el('div', { class: 'bilder' }, x.bilder.slice(0, 6).map(function (b, i) {
+        var rest = i === 5 ? x.bilder.length - 6 : 0;
+        return el('button', { 'aria-label': x.titel + ', Bild ' + (i + 1) + ' vergrössern' + (rest ? ', ' + rest + ' weitere Bilder' : ''), klick: function () { gross(x, i); } }, [el('img', { src: b.klein, alt: '', loading: 'lazy' })].concat(rest ? [el('span', { text: '+' + rest })] : []));
       }))]);
     }) : [el('p', { text: 'Hier erscheinen die Bilder unserer Anlässe.' })]);
 
