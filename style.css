@@ -54,12 +54,9 @@ summary{cursor:pointer;padding:8px 0;width:max-content}
 .zeilen .neben{color:var(--grau)}
 .album+.album{margin-top:52px}
 .album h3{font-size:22px;font-weight:400;letter-spacing:-.01em;margin-bottom:16px}
-.bilder{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
-.bilder button{all:unset;cursor:zoom-in;display:block;position:relative;grid-column:span 2}
-.bilder button:first-child:nth-last-child(2),.bilder button:first-child:nth-last-child(2)~button,.bilder button:first-child:nth-last-child(4),.bilder button:first-child:nth-last-child(4)~button,.bilder button:first-child:nth-last-child(5),.bilder button:first-child:nth-last-child(5)+button{grid-column:span 3}
+.bilder{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bilder button{all:unset;cursor:zoom-in;display:block;position:relative}
 .bilder span{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.55);color:#fff;font-size:30px;font-weight:300}
-.bilder button:only-child{grid-column:1/-1}
-.bilder button:only-child img{aspect-ratio:16/10}
 .bilder button:focus-visible{outline:2px solid #000;outline-offset:3px}
 .bilder img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee}
 .zwei img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 12%;display:block;margin-bottom:28px}
