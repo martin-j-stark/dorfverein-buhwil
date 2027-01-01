@@ -31,6 +31,18 @@
     setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
   }
 
+  /* Flyer: Bild öffnet sich gross, PDF in einem neuen Tab. */
+  function flyer(a) {
+    var f = a.flyer; if (!f || !/^https:/.test(f.url || f.gross || '')) return null;
+    if (!f.klein) return el('a', { class: 'flyerlink', href: f.url, target: '_blank', rel: 'noopener', text: 'Flyer ansehen' });
+    var b = el('img', { src: f.klein, alt: 'Flyer ' + a.titel });
+    var k = f.pdf ? el('a', { class: 'flyer', href: f.url, target: '_blank', rel: 'noopener' }, [b, el('span', { text: 'Flyer öffnen (PDF)' })])
+      : el('button', { class: 'flyer', klick: function () { gross({ titel: 'Flyer ' + a.titel, bilder: [f] }, 0); } }, [b, el('span', { text: 'Flyer vergrössern' })]);
+    /* Datei nicht öffentlich oder gelöscht: nichts Kaputtes zeigen. */
+    b.addEventListener('error', function () { var li = k.closest('li'); if (li) li.classList.remove('mit'); k.remove(); });
+    return k;
+  }
+
   function zeigen(d) {
     var alle = (d.anlaesse || []).filter(function (a) { return /^\d{4}-\d\d-\d\d$/.test(a.datum); }).sort(function (a, b) { return a.datum < b.datum ? -1 : 1; });
     var kommend = alle.filter(function (a) { return tag(a.datum) >= heute(); });
@@ -38,11 +50,13 @@
     leeren($('#kommend')).append.apply($('#kommend'), kommend.length ? kommend.map(function (a, i) {
       var t = tag(a.datum), rest = Math.round((t - heute()) / 864e5), teil = function (o) { return t.toLocaleDateString('de-CH', o); };
       var wann = rest === 0 ? 'Heute' : rest === 1 ? 'Morgen' : i === 0 ? 'Nächster Anlass' : '';
-      return el('li', {}, [
+      var fl = flyer(a);
+      return el('li', fl && a.flyer.klein ? { class: 'mit' } : {}, [
         el('p', { class: 'datum' }, [el('span', { class: 'zahl', text: String(t.getDate()) }), el('span', {}, [el('span', { text: teil({ month: 'long', year: 'numeric' }) }), el('span', { text: teil({ weekday: 'long' }) + (wann ? ', ' + wann.toLowerCase().replace('nächster anlass', 'nächster Anlass') : '') })])]),
         el('h2', { text: a.titel }),
         el('p', { class: 'wo', text: [a.zeit, a.ort].filter(Boolean).join(', ') || 'Zeit und Ort folgen' }),
-        a.text ? el('p', { text: a.text }) : null,
+        a.text ? el('p', { class: 'text', text: a.text }) : null,
+        fl,
         el('button', { class: 'knopf hohl', text: 'In Kalender speichern', 'aria-label': a.titel + ' in Kalender speichern', klick: function () { kalender(a); } })
       ]);
     }) : [el('li', {}, [el('h2', { text: 'Die nächsten Anlässe folgen in Kürze' })])]);
